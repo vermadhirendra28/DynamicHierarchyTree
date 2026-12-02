@@ -1,3 +1,4 @@
 {
-    "vlocity.salesforce.apiVersion": "68.0"
+    "vlocity.salesforce.apiVersion": "68.0",
+    "xml.preferences.showSchemaDocumentationType": "none"
 }
