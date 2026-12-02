@@ -1,0 +1,31 @@
+<template>
+    <div class={cardClass}>
+        <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+        <template lwc:if={hasLink}>
+            <a class="name" href={node.href} onclick={selectNode}>{node.label}</a>
+        </template>
+        <template lwc:else>
+            <button class="name" type="button" disabled={node.disabled} onclick={selectNode}>
+                {node.label}
+            </button>
+        </template>
+        <template lwc:if={hasChildren}>
+            <lightning-button-icon
+                icon-name={toggleIcon}
+                variant="bare"
+                alternative-text={toggleLabel}
+                aria-expanded={isExpanded}
+                onclick={toggleChildren}
+            ></lightning-button-icon>
+        </template>
+    </div>
+    <template lwc:if={showChildren}>
+        <ul class="children">
+            <template for:each={node.items} for:item="child">
+                <li class="child" key={child.name}>
+                    <c-hierarchy-tree-node node={child}></c-hierarchy-tree-node>
+                </li>
+            </template>
+        </ul>
+    </template>
+</template>
